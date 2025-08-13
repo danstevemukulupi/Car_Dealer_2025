@@ -68,7 +68,7 @@ const Cars = () => {
     }
 
     const filterCar = (cat) => {
-        const updatedList = data.filter((x) => x.category === cat);
+        const updatedList = data.filter((carItem) => carItem.category === cat);
         setFilter(updatedList);
     };
 
@@ -86,7 +86,8 @@ const Cars = () => {
 
                 {filter.map((car) => {
                     return (
-                        <div id={car.id}
+                        <div 
+                        id={car.id}
                         key={car.id}
                         className="col-md-4 col-sm-6 col-xs-8  col-12 mb-4"
                         >
@@ -128,8 +129,8 @@ const Cars = () => {
 
                 })}
             </> 
-        )
-    }  
+        );
+    }; 
     
     return (
         <>
@@ -140,7 +141,7 @@ const Cars = () => {
                         <hr />
                         </div>
                     </div>
-                    <div className="row justofy-content-center">
+                    <div className="row justify-content-center">
                         {loading ? <Loading /> : <ShowCars />}
                     </div>
                 </div>
